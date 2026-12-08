@@ -1,0 +1,20 @@
+{
+  "netmatch": 1,
+  "type": "match.found",
+  "ticketId": "t-42",
+  "match": {
+    "id": "m-77",
+    "queue": {"kind": "ranked", "format": "1v1", "ruleset": "singles"},
+    "game": {"id": "GAME01", "revision": 2, "mod": "mod-a", "modVersion": "3.2.0"},
+    "session": {"protocol": "proto-a", "version": 2, "key": "a2:9a1f00c3d4e5f607"},
+    "localSeat": 1,
+    "hostSeat": 1,
+    "players": [
+      {"seat": 1, "team": 0, "id": "pa_01HZX4", "displayName": "Ébène", "rating": {"system": "elo", "value": 1620, "deviation": 45.5}},
+      {"seat": 2, "team": 1, "id": "pa_01J002", "displayName": "Tomo", "rating": {"system": "elo", "value": 1588}}
+    ],
+    "rendezvous": {"kind": "room", "token": "rt-55e1", "room": "k3x9q2ab", "url": "wss://rooms.example.net/r/k3x9q2ab"},
+    "rules": {"vendor-a": {"rounds": 3, "timeMinutes": 8, "maps": [3, 8, 31, 11, 5]}},
+    "expiresAtMs": 1765112460000
+  }
+}

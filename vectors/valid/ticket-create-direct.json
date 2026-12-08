@@ -1,0 +1,18 @@
+{
+  "netmatch": 1,
+  "type": "ticket.create",
+  "requestId": "r1",
+  "player": {
+    "id": "u-7f3c",
+    "displayName": "Bob",
+    "connectCode": "BOB#123",
+    "auth": {"scheme": "session", "token": "pk-0d9e1a"}
+  },
+  "queue": {"kind": "direct", "format": "1v1", "target": "AB#1"},
+  "game": {"id": "GAME01", "revision": 2, "mod": "mod-a", "modVersion": "3.2.0"},
+  "client": {"name": "client-b", "version": "1.2.0", "platform": "windows"},
+  "sessions": [
+    {"protocol": "proto-b", "version": 1, "key": "3b8f0c2d9e4a1f7b6c5d8e9f0a1b2c3d4e5f60718293a4b5c6d7e8f9a0b1c2d3"}
+  ],
+  "network": {"candidates": [{"kind": "host", "address": "192.168.1.20:45123"}]}
+}

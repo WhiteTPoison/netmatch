@@ -1,0 +1,1 @@
+{"netmatch":1,"type":"ticket.create","requestId":"r","player":{"id":"u1","auth":{"scheme":"session","token":"k"}},"queue":{"kind":"casual","format":"1v1"},"game":{"id":"GAME01","revision":2},"client":{"name":"c","version":"1"},"sessions":[{"protocol":"Proto-A","version":2}]}

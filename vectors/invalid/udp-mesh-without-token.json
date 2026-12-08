@@ -1,0 +1,1 @@
+{"netmatch":1,"type":"match.found","ticketId":"t","match":{"id":"m1","queue":{"kind":"casual","format":"1v1"},"game":{"id":"GAME01","revision":2},"session":{"protocol":"proto-a","version":2},"expiresAtMs":1765112460000,"localSeat":1,"hostSeat":1,"players":[{"seat":1,"team":0,"id":"a"},{"seat":2,"team":1,"id":"b"}],"rendezvous":{"kind":"udp-mesh","address":"rv.example.net:7000"}}}

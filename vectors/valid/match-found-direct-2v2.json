@@ -1,0 +1,22 @@
+{
+  "netmatch": 1,
+  "type": "match.found",
+  "ticketId": "t-3",
+  "match": {
+    "id": "m-teams-9",
+    "queue": {"kind": "direct", "format": "2v2", "target": "KIT#7"},
+    "game": {"id": "GAME01", "revision": 2, "mod": "mod-a", "modVersion": "3.2.0"},
+    "session": {"protocol": "proto-c", "version": 7},
+    "localSeat": 3,
+    "hostSeat": 1,
+    "players": [
+      {"seat": 1, "team": 0, "id": "acct-551", "connectCode": "KIT#7", "endpoints": [{"kind": "srflx", "address": "198.51.100.1:41000"}]},
+      {"seat": 2, "team": 1, "id": "acct-552", "endpoints": [{"kind": "srflx", "address": "198.51.100.2:41000"}]},
+      {"seat": 3, "team": 0, "id": "acct-553", "endpoints": [{"kind": "relay", "address": "[2001:db8::30]:3478"}]},
+      {"seat": 4, "team": 1, "id": "acct-554", "endpoints": [{"kind": "srflx", "address": "198.51.100.4:41000"}]}
+    ],
+    "rendezvous": {"kind": "direct"},
+    "expiresAtMs": 1765112460000,
+    "ext": {"vendor-c": {"anyonePicks": true}}
+  }
+}

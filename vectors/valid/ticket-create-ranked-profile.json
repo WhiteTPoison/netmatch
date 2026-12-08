@@ -1,0 +1,24 @@
+{
+  "netmatch": 1,
+  "type": "ticket.create",
+  "requestId": "search-42",
+  "player": {
+    "id": "pa_01HZX4",
+    "displayName": "Ébène",
+    "auth": {"scheme": "bearer", "token": "eyJhbGciOiJFUzI1NiJ9.e30.sig"}
+  },
+  "queue": {"kind": "ranked", "format": "1v1", "ruleset": "singles"},
+  "game": {"id": "GAME01", "revision": 2, "mod": "mod-a", "modVersion": "3.2.0"},
+  "client": {"name": "client-a", "version": "0.3.99", "platform": "macos"},
+  "sessions": [{"protocol": "proto-a", "version": 2, "key": "a2:9a1f00c3d4e5f607"}],
+  "rating": {"system": "elo", "value": 1620, "deviation": 45.5},
+  "network": {
+    "candidates": [
+      {"kind": "host", "address": "10.0.0.4:50123"},
+      {"kind": "host", "address": "[fd00::4]:50123"}
+    ],
+    "region": "na-east",
+    "pingsMs": {"na-east": 18, "na-west": 71}
+  },
+  "profile": {"vendor-a": {"queue": "05dc0e000000"}}
+}

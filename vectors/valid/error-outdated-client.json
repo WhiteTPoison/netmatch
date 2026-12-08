@@ -1,0 +1,8 @@
+{
+  "netmatch": 1,
+  "type": "error",
+  "code": "outdated_client",
+  "message": "Update to 1.5.0 to play online.",
+  "latestVersion": "1.5.0",
+  "requestId": "r1"
+}

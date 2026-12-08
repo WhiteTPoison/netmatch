@@ -1,0 +1,79 @@
+{
+  "netmatch": 1,
+  "type": "match.found",
+  "ticketId": "t-77",
+  "match": {
+    "id": "m-mixed-4",
+    "queue": {
+      "kind": "casual",
+      "format": "1v1"
+    },
+    "game": {
+      "id": "GAME01",
+      "revision": 2,
+      "mod": "mod-a",
+      "modVersion": "3.2.0"
+    },
+    "localSeat": 2,
+    "hostSeat": 1,
+    "players": [
+      {
+        "seat": 1,
+        "team": 0,
+        "id": "acct-a-1",
+        "displayName": "Ness Main",
+        "endpoints": [
+          {
+            "kind": "srflx",
+            "address": "198.51.100.1:41000"
+          }
+        ],
+        "client": {
+          "name": "client-a",
+          "version": "2.4.0",
+          "platform": "windows"
+        },
+        "sessions": [
+          {
+            "protocol": "proto-a",
+            "version": 2,
+            "key": "a2:5f1d3a7700c2e9b1"
+          },
+          {
+            "protocol": "proto-a",
+            "version": 2,
+            "key": "a2:5f1d3a7700c2e9b1"
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "team": 1,
+        "id": "acct-bb-9",
+        "displayName": "Pit Fan",
+        "endpoints": [
+          {
+            "kind": "srflx",
+            "address": "198.51.100.2:41000"
+          }
+        ],
+        "client": {
+          "name": "client-b",
+          "version": "1.0.0",
+          "platform": "linux"
+        },
+        "sessions": [
+          {
+            "protocol": "proto-b",
+            "version": 1,
+            "key": "4f6c0d1e9a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5"
+          }
+        ]
+      }
+    ],
+    "rendezvous": {
+      "kind": "direct"
+    },
+    "expiresAtMs": 1765112460000
+  }
+}

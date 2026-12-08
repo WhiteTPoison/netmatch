@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://netmatch.invalid/schema/netmatch-1.schema.json",
+  "title": "netmatch/1 message",
+  "description": "One netmatch/1 message. Structural rules only: the cross-member rules (seats numbered 1..N, team sizes, own-code checks, canonical connect codes) are in the protocol section of README.md and are checked by the reference implementation and the conformance vectors.",
+  "type": "object",
+  "required": ["netmatch", "type"],
+  "properties": {
+    "netmatch": {"const": 1},
+    "type": {
+      "enum": ["ticket.create", "ticket.cancel", "ticket.accepted", "ticket.status", "match.found", "ticket.cancelled", "error", "match.decline", "match.aborted"]
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "ticket.create"}}}, "then": {"$ref": "#/$defs/ticketCreate"}},
+    {"if": {"properties": {"type": {"const": "ticket.cancel"}}}, "then": {"$ref": "#/$defs/ticketRef"}},
+    {"if": {"properties": {"type": {"const": "ticket.cancelled"}}}, "then": {"$ref": "#/$defs/ticketRef"}},
+    {"if": {"properties": {"type": {"const": "ticket.accepted"}}}, "then": {"$ref": "#/$defs/ticketAccepted"}},
+    {"if": {"properties": {"type": {"const": "ticket.status"}}}, "then": {"$ref": "#/$defs/ticketStatus"}},
+    {"if": {"properties": {"type": {"const": "match.found"}}}, "then": {"$ref": "#/$defs/matchFound"}},
+    {"if": {"properties": {"type": {"const": "error"}}}, "then": {"$ref": "#/$defs/error"}},
+    {"if": {"properties": {"type": {"const": "match.decline"}}}, "then": {"$ref": "#/$defs/matchDecline"}},
+    {"if": {"properties": {"type": {"const": "match.aborted"}}}, "then": {"$ref": "#/$defs/matchAborted"}}
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._:+-]+$"},
+    "shortIdent": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9._:+-]+$"},
+    "displayName": {"type": "string", "maxLength": 64, "pattern": "^[^\\x00-\\x1f\\x7f\\u0080-\\u009f\\u200e\\u200f\\u2028-\\u202e\\u2066-\\u2069]*$"},
+    "connectCode": {"type": "string", "maxLength": 32, "pattern": "^[A-Z0-9]{1,8}#(0|[1-9][0-9]{0,7})$"},
+    "timeMs": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "blob": {"type": "object"},
+    "format": {"enum": ["1v1", "2v2", "1v1v1", "1v1v1v1"]},
+
+    "queue": {
+      "type": "object",
+      "required": ["kind", "format"],
+      "properties": {
+        "kind": {"enum": ["direct", "casual", "ranked"]},
+        "format": {"$ref": "#/$defs/format"},
+        "target": {"$ref": "#/$defs/connectCode"},
+        "ruleset": {"$ref": "#/$defs/shortIdent"}
+      },
+      "if": {"properties": {"kind": {"const": "direct"}}},
+      "then": {"required": ["target"]},
+      "else": {"not": {"required": ["target"]}}
+    },
+    "game": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[A-Za-z0-9._:+-]+$"},
+        "revision": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "mod": {"$ref": "#/$defs/shortIdent"},
+        "modVersion": {"$ref": "#/$defs/shortIdent"}
+      },
+      "dependentRequired": {"modVersion": ["mod"]}
+    },
+    "client": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"$ref": "#/$defs/shortIdent"},
+        "version": {"$ref": "#/$defs/shortIdent"},
+        "platform": {"type": "string", "maxLength": 32, "pattern": "^[A-Za-z0-9._:+-]*$"}
+      }
+    },
+    "sessionOffer": {
+      "type": "object",
+      "required": ["protocol", "version"],
+      "properties": {
+        "protocol": {"type": "string", "pattern": "^[a-z0-9.-]{1,64}$"},
+        "version": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+        "key": {"type": "string", "maxLength": 256, "pattern": "^[A-Za-z0-9._:+-]*$"}
+      }
+    },
+    "sessionOffers": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/sessionOffer"}},
+    "endpoint": {
+      "type": "object",
+      "required": ["kind", "address"],
+      "properties": {
+        "kind": {"enum": ["host", "srflx", "relay"]},
+        "address": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "An IPv4 literal with a port (1.2.3.4:5) or a bracketed IPv6 literal with a port ([2001:db8::1]:5).",
+          "pattern": "^(((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])|\\[[0-9A-Fa-f:.]{2,45}\\]):[1-9][0-9]{0,4}$"
+        }
+      }
+    },
+    "endpoints": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/endpoint"}},
+    "rating": {
+      "type": "object",
+      "required": ["system", "value"],
+      "properties": {
+        "system": {"type": "string", "minLength": 1, "maxLength": 32},
+        "value": {"type": "number"},
+        "deviation": {"type": "number", "minimum": 0}
+      }
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "candidates": {"$ref": "#/$defs/endpoints"},
+        "region": {"type": "string", "maxLength": 32},
+        "pingsMs": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 60000}
+        },
+        "relayOnly": {"type": "boolean"}
+      }
+    },
+    "player": {
+      "type": "object",
+      "required": ["id", "auth"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "displayName": {"$ref": "#/$defs/displayName"},
+        "connectCode": {"$ref": "#/$defs/connectCode"},
+        "auth": {
+          "type": "object",
+          "required": ["scheme"],
+          "properties": {
+            "scheme": {"type": "string", "minLength": 1, "maxLength": 32},
+            "token": {"type": "string", "maxLength": 4096, "pattern": "^[\\x21-\\x7e]*$"}
+          },
+          "if": {"properties": {"scheme": {"const": "none"}}},
+          "else": {"required": ["token"], "properties": {"token": {"minLength": 1}}}
+        }
+      }
+    },
+    "party": {
+      "type": "object",
+      "required": ["id", "size"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "size": {"type": "integer", "minimum": 2, "maximum": 4}
+      }
+    },
+
+    "ticketCreate": {
+      "type": "object",
+      "required": ["requestId", "player", "queue", "game", "client", "sessions"],
+      "properties": {
+        "requestId": {"$ref": "#/$defs/id"},
+        "player": {"$ref": "#/$defs/player"},
+        "queue": {"$ref": "#/$defs/queue"},
+        "party": {"$ref": "#/$defs/party"},
+        "game": {"$ref": "#/$defs/game"},
+        "client": {"$ref": "#/$defs/client"},
+        "sessions": {"$ref": "#/$defs/sessionOffers"},
+        "rating": {"$ref": "#/$defs/rating"},
+        "network": {"$ref": "#/$defs/network"},
+        "avoid": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/id"}},
+        "requeue": {"type": "boolean"},
+        "profile": {"$ref": "#/$defs/blob"},
+        "ext": {"$ref": "#/$defs/blob"}
+      }
+    },
+    "ticketRef": {
+      "type": "object",
+      "required": ["ticketId"],
+      "properties": {"ticketId": {"$ref": "#/$defs/id"}}
+    },
+    "ticketAccepted": {
+      "type": "object",
+      "required": ["requestId", "ticketId", "expiresAtMs"],
+      "properties": {
+        "requestId": {"$ref": "#/$defs/id"},
+        "ticketId": {"$ref": "#/$defs/id"},
+        "expiresAtMs": {"$ref": "#/$defs/timeMs"}
+      }
+    },
+    "ticketStatus": {
+      "type": "object",
+      "required": ["ticketId", "waitedMs"],
+      "properties": {
+        "ticketId": {"$ref": "#/$defs/id"},
+        "waitedMs": {"$ref": "#/$defs/timeMs"},
+        "searching": {"type": "integer", "minimum": 0}
+      }
+    },
+    "matchPlayer": {
+      "type": "object",
+      "required": ["seat", "team", "id"],
+      "properties": {
+        "seat": {"type": "integer", "minimum": 1, "maximum": 4},
+        "team": {"type": "integer", "minimum": 0, "maximum": 3},
+        "id": {"$ref": "#/$defs/id"},
+        "displayName": {"$ref": "#/$defs/displayName"},
+        "connectCode": {"$ref": "#/$defs/connectCode"},
+        "rating": {"$ref": "#/$defs/rating"},
+        "endpoints": {"$ref": "#/$defs/endpoints"},
+        "profile": {"$ref": "#/$defs/blob"},
+        "client": {"$ref": "#/$defs/client"},
+        "sessions": {"$ref": "#/$defs/sessionOffers"}
+      }
+    },
+    "rendezvous": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["direct", "udp-mesh", "room"]},
+        "address": {"type": "string", "maxLength": 300},
+        "token": {"type": "string", "maxLength": 4096},
+        "room": {"$ref": "#/$defs/id"},
+        "url": {"type": "string", "maxLength": 512, "pattern": "^(wss|https)://[\\x21-\\x7e]+$"}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "udp-mesh"}}}, "then": {"required": ["address", "token"]}},
+        {"if": {"properties": {"kind": {"const": "room"}}}, "then": {"required": ["room"]}}
+      ]
+    },
+    "assignment": {
+      "type": "object",
+      "required": ["id", "queue", "game", "localSeat", "hostSeat", "players", "rendezvous", "expiresAtMs"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "queue": {"$ref": "#/$defs/queue"},
+        "game": {"$ref": "#/$defs/game"},
+        "session": {"$ref": "#/$defs/sessionOffer"},
+        "localSeat": {"type": "integer", "minimum": 1, "maximum": 4},
+        "hostSeat": {"type": "integer", "minimum": 1, "maximum": 4},
+        "players": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/matchPlayer"}},
+        "rendezvous": {"$ref": "#/$defs/rendezvous"},
+        "rules": {"$ref": "#/$defs/blob"},
+        "expiresAtMs": {"$ref": "#/$defs/timeMs"},
+        "ext": {"$ref": "#/$defs/blob"}
+      }
+    },
+    "matchFound": {
+      "type": "object",
+      "required": ["ticketId", "match"],
+      "properties": {
+        "ticketId": {"$ref": "#/$defs/id"},
+        "match": {"$ref": "#/$defs/assignment"}
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["code"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[A-Za-z0-9._:+-]{1,32}$"},
+        "message": {"type": "string", "maxLength": 512},
+        "retryAfterMs": {"$ref": "#/$defs/timeMs"},
+        "latestVersion": {"$ref": "#/$defs/shortIdent"},
+        "requestId": {"$ref": "#/$defs/id"},
+        "ticketId": {"$ref": "#/$defs/id"}
+      }
+    },
+    "reason": {"type": "string", "pattern": "^[A-Za-z0-9._:+-]{1,32}$"},
+    "matchDecline": {
+      "type": "object",
+      "required": ["matchId", "reason"],
+      "properties": {
+        "matchId": {"$ref": "#/$defs/id"},
+        "reason": {"$ref": "#/$defs/reason"}
+      }
+    },
+    "matchAborted": {
+      "type": "object",
+      "required": ["matchId", "reason"],
+      "properties": {
+        "matchId": {"$ref": "#/$defs/id"},
+        "reason": {"$ref": "#/$defs/reason"},
+        "playerId": {"$ref": "#/$defs/id"}
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "netmatch": 1,
+  "type": "ticket.create",
+  "requestId": "r9",
+  "player": {
+    "id": "acct-551",
+    "displayName": "Kit",
+    "connectCode": "KIT#7",
+    "auth": {"scheme": "session", "token": "pk-551"}
+  },
+  "queue": {"kind": "casual", "format": "2v2"},
+  "party": {"id": "twos:kfqb", "size": 2},
+  "game": {"id": "GAME01", "revision": 2, "mod": "mod-a", "modVersion": "3.2.0"},
+  "client": {"name": "client-c", "version": "1.4.0", "platform": "linux"},
+  "sessions": [
+    {"protocol": "proto-c", "version": 7},
+    {"protocol": "proto-a", "version": 2, "key": "a2:9a1f00c3d4e5f607"}
+  ],
+  "network": {"relayOnly": true},
+  "avoid": ["acct-900"],
+  "requeue": true,
+  "ext": {"vendor-c": {"hint": "q7x"}}
+}
